@@ -10,19 +10,27 @@ public class UsaSpendingService : ISpendingService
    {
       _httpClient = httpClient;
    }
+
    public async Task<decimal> GetTotalSpendingAsync()
-   {
-      using HttpResponseMessage response = await _httpClient.GetAsync("api/v2/references/toptier_agencies/");
+{
+    using var request = new HttpRequestMessage(
+        HttpMethod.Get,
+        "api/v2/references/toptier_agencies/");
 
-      response.EnsureSuccessStatusCode();
+    request.Headers.UserAgent.ParseAdd("GovSpend/1.0");
+    request.Headers.Accept.ParseAdd("application/json");
 
-      string json = await response.Content.ReadAsStringAsync();
+    using var response = await _httpClient.SendAsync(request);
 
-      Console.WriteLine($"Response JSON: {json}");
-      
-       // Log the response for debugging
-      return 1500000m; // Return a dummy total spending value
-   }
+    string body = await response.Content.ReadAsStringAsync();
+
+    Console.WriteLine($"HTTP Status: {(int)response.StatusCode}");
+    Console.WriteLine($"Response Body: {body[..Math.Min(body.Length, 500)]}");
+
+    response.EnsureSuccessStatusCode();
+
+    return 1500000m; // Temporary placeholder
+}
 
    public async Task<List<AgencyDto>> GetTopTierAgenciesAsync()
    {
