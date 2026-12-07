@@ -12,6 +12,10 @@ builder.Services.AddRazorPages();
 builder.Services.AddHttpClient<ISpendingService, UsaSpendingService>(client =>
 {
     client.BaseAddress = new Uri("https://api.usaspending.gov/");
+
+    // Set default request headers
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("GovSpend/1.0");
+    client.DefaultRequestHeaders.Accept.ParseAdd("application/json");
 });
 
 if (!demoMode)

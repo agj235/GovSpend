@@ -24,8 +24,7 @@ public class UsaSpendingService : ISpendingService
 
     string body = await response.Content.ReadAsStringAsync();
 
-    Console.WriteLine($"HTTP Status: {(int)response.StatusCode}");
-    Console.WriteLine($"Response Body: {body[..Math.Min(body.Length, 500)]}");
+    Console.WriteLine($"HTTP Status: {(int)response.StatusCode}");    Console.WriteLine($"Response Body: {body[..Math.Min(body.Length, 500)]}");
 
     response.EnsureSuccessStatusCode();
 
