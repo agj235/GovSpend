@@ -1,8 +1,13 @@
 using GovSpend.Web.Services;
 using GovSpend.Web.Data;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
+var culture = CultureInfo.GetCultureInfo("en-US");
+
+CultureInfo.DefaultThreadCurrentCulture = culture;
+CultureInfo.DefaultThreadCurrentUICulture = culture;
 
 bool demoMode = builder.Configuration.GetValue<bool>("DemoMode");
 builder.Services.AddScoped<IAgencyRecordService, AgencyRecordService>();
